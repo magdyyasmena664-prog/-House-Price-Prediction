@@ -82,7 +82,17 @@ st.divider()
 
 # Input features
 st.subheader("🏡 Enter House Details")
+city = st.selectbox(
+    "Choose City",
+    list(cities.keys())
+)
 
+neighborhood = st.selectbox(
+    "Choose Neighborhood",
+    list(cities[city].keys())
+)
+
+latitude, longitude = cities[city][neighborhood]
 with st.form("house_form"):
 
     col1, col2 = st.columns(2)
@@ -129,17 +139,6 @@ with st.form("house_form"):
             "Average Occupancy (People per Household)",
             [1, 2, 3, 4, 5, 6, 7, 8]
         )
-        city = st.selectbox(
-            "Choose City",
-            list(cities.keys())
-        )
-
-        neighborhood = st.selectbox(
-            "Choose Neighborhood",
-            list(cities[city].keys())
-        )
-
-        latitude, longitude = cities[city][neighborhood]
         
     submit = st.form_submit_button("Predict House Price")
 
