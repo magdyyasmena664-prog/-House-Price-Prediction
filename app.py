@@ -100,7 +100,8 @@ with st.form("house_form"):
     "Average Occupancy (People per Household)",
     [1, 2, 3, 4, 5, 6, 7, 8]
 )
-       locations = {
+      
+locations = {
     "Los Angeles": (34.05, -118.24),
     "San Francisco": (37.77, -122.42),
     "San Diego": (32.72, -117.16),
