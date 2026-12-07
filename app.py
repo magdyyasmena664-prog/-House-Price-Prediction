@@ -9,15 +9,36 @@ st.set_page_config(
     page_icon="🏠",
     layout="wide"
 )
-locations = {
-    "Los Angeles": (34.05, -118.24),
-    "San Francisco": (37.77, -122.42),
-    "San Diego": (32.72, -117.16),
-    "Sacramento": (38.58, -121.49),
-    "San Jose": (37.33, -121.89),
-    "Fresno": (36.74, -119.78),
-    "Oakland": (37.80, -122.27),
-    "Bakersfield": (35.37, -119.02)
+cities = {
+    "Los Angeles": {
+        "Downtown": (34.0407, -118.2468),
+        "Hollywood": (34.0928, -118.3287),
+        "Santa Monica": (34.0195, -118.4912)
+    },
+
+    "San Francisco": {
+        "Downtown": (37.7890, -122.4010),
+        "Richmond": (37.7800, -122.4660),
+        "Sunset": (37.7530, -122.4940)
+    },
+
+    "San Diego": {
+        "Downtown": (32.7157, -117.1611),
+        "La Jolla": (32.8328, -117.2713),
+        "North Park": (32.7473, -117.1300)
+    },
+
+    "Sacramento": {
+        "Downtown": (38.5816, -121.4944),
+        "Midtown": (38.5730, -121.4870),
+        "Natomas": (38.6350, -121.5080)
+    },
+
+    "San Jose": {
+        "Downtown": (37.3382, -121.8863),
+        "Willow Glen": (37.3000, -121.9000),
+        "Almaden": (37.2310, -121.8840)
+    }
 }
 # Custom design
 st.markdown("""
@@ -108,14 +129,17 @@ with st.form("house_form"):
             "Average Occupancy (People per Household)",
             [1, 2, 3, 4, 5, 6, 7, 8]
         )
-        location = st.selectbox(
-            "Choose Area",
-            list(locations.keys())
+        city = st.selectbox(
+            "Choose City",
+            list(cities.keys())
         )
 
-        latitude, longitude = locations[location]
+        neighborhood = st.selectbox(
+            "Choose Neighborhood",
+            list(cities[city].keys())
+        )
 
-
+        latitude, longitude = cities[city][neighborhood]
     submit = st.form_submit_button("Predict House Price")
 
 # Prediction
@@ -170,3 +194,4 @@ if submit:
         )
 
     st.success("Prediction completed successfully!")
+
