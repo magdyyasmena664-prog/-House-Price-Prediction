@@ -61,7 +61,7 @@ with st.form("house_form"):
         med_inc = st.number_input(
             "Median Income",
             min_value=0.0,
-            value=3.0و
+            value=3.0,
             step=0.5
 
         )
