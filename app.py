@@ -69,7 +69,7 @@ with st.form("house_form"):
         house_age = st.number_input(
             "House Age",
             min_value=0.0,
-            value=20.0
+            value=20.0,
             step=1.0
 
         )
@@ -77,7 +77,7 @@ with st.form("house_form"):
         ave_rooms = st.number_input(
             "Average Rooms",
             min_value=0.0,
-            value=5.0
+            value=5.0,
              step=1.0
 
         )
@@ -85,7 +85,7 @@ with st.form("house_form"):
         ave_bedrms = st.number_input(
             "Average Bedrooms",
             min_value=0.0,
-            value=1.0
+            value=1.0,
             step=1.0
 
         )
