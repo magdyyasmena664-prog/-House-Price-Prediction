@@ -67,12 +67,12 @@ with st.form("house_form"):
     col1, col2 = st.columns(2)
 
     with col1:
-       med_inc = st.number_input(
-       "Median Income ($)",
-         min_value=1000.0,
-         value=1000.0,
-          step=500.0
-)
+        med_inc = st.number_input(
+        "Median Income ($)",
+        min_value=1000.0,
+        value=1000.0,
+        step=500.0
+        )
 
         house_age = st.number_input(
             "House Age",
