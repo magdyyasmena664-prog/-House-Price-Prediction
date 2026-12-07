@@ -62,49 +62,54 @@ with st.form("house_form"):
             "Median Income",
             min_value=0.0,
             value=3.0
+            step=0.5
+
         )
 
         house_age = st.number_input(
             "House Age",
             min_value=0.0,
             value=20.0
+            step=1.0
+
         )
 
         ave_rooms = st.number_input(
             "Average Rooms",
             min_value=0.0,
             value=5.0
+             step=1.0
+
         )
 
         ave_bedrms = st.number_input(
             "Average Bedrooms",
             min_value=0.0,
             value=1.0
+            step=1.0
+
         )
 
     with col2:
-        population = st.number_input(
-            "Population",
-            min_value=0.0,
-            value=1000.0
-        )
+        population = st.selectbox(
+    "Population (People in Area)",
+    [500, 1000, 1500, 2000, 2500, 3000, 4000, 5000]
+)
 
-        ave_occup = st.number_input(
-            "Average Occupancy",
-            min_value=0.0,
-            value=3.0
-        )
-
-        latitude = st.number_input(
-            "Latitude",
-            value=34.0
-        )
-
-        longitude = st.number_input(
-            "Longitude",
-            value=-118.0
-        )
-
+        ave_occup = st.selectbox(
+    "Average Occupancy (People per Household)",
+    [1, 2, 3, 4, 5, 6, 7, 8]
+)
+       locations = {
+    "Los Angeles": (34.05, -118.24),
+    "San Francisco": (37.77, -122.42),
+    "San Diego": (32.72, -117.16),
+    "Sacramento": (38.58, -121.49),
+    "San Jose": (37.33, -121.89),
+    "Fresno": (36.74, -119.78),
+    "Oakland": (37.80, -122.27),
+    "Bakersfield": (35.37, -119.02)
+}
     submit = st.form_submit_button("Predict House Price")
 
 # Prediction
