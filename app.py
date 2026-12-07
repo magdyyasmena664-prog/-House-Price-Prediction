@@ -140,6 +140,7 @@ with st.form("house_form"):
         )
 
         latitude, longitude = cities[city][neighborhood]
+        
     submit = st.form_submit_button("Predict House Price")
 
 # Prediction
