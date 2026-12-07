@@ -101,10 +101,17 @@ with st.form("house_form"):
             [1, 2, 3, 4, 5, 6, 7, 8]
         )
 
-        location = st.selectbox(
-            "Choose Area",
-            list(locations.keys())
-        )
+        locations = {
+    "Los Angeles": (34.05, -118.24),
+    "San Francisco": (37.77, -122.42),
+    "San Diego": (32.72, -117.16),
+    "Sacramento": (38.58, -121.49),
+    "San Jose": (37.33, -121.89),
+    "Fresno": (36.74, -119.78),
+    "Oakland": (37.80, -122.27),
+    "Bakersfield": (35.37, -119.02)
+      }
+        
 
         latitude, longitude = locations[location]
 
