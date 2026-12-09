@@ -58,19 +58,25 @@ h1, h2, h3, p, label {
     border: 1px solid #555555;
 }
 
-.stButton button {
+.stButton > button,
+.stButton > button:focus,
+.stButton > button:active {
+    background: #2563eb !important;
     background-color: #2563eb !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 10px;
-    width: 100%;
+    color: #ffffff !important;
+    border: 2px solid #2563eb !important;
+    opacity: 1 !important;
 }
 
-.stButton button:hover {
-    background-color: #1d4ed8 !important;
-    color: white !important;
+.stButton > button p {
+    color: #ffffff !important;
 }
 
+.stButton > button:hover {
+    background: #1d4ed8 !important;
+    color: #ffffff !important;
+    border-color: #1d4ed8 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 # Load models and imputers
