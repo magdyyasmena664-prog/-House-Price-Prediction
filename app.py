@@ -98,13 +98,11 @@ with st.form("house_form"):
     col1, col2 = st.columns(2)
 
     with col1:
-        med_inc = st.number_input(
-        "Median Income ($)",
-        min_value=1000.0,
-        value=1000.0,
-        step=500.0
+        med_inc_input = st.text_input(
+         "Median Income ($)",
+          value="10k",
+          placeholder="Example: 30k"
         )
-
         house_age = st.number_input(
             "House Age",
             min_value=0.0,
@@ -144,6 +142,8 @@ with st.form("house_form"):
 
 # Prediction
 if submit:
+    income_value = med_inc_input.lower().replace("k", "").strip()
+    med_inc = float(income_value) / 10
 
     features = pd.DataFrame([[
         med_inc,
