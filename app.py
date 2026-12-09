@@ -44,23 +44,29 @@ cities = {
 st.markdown("""
 <style>
 .stApp {
-    background-color: #f4f7fb;
+    background-color: #000000;
+    color: white;
 }
-h1 {
-    color: #17365d;
+
+h1, h2, h3, p, label {
+    color: white !important;
 }
+
+.stTextInput input {
+    background-color: #222222 !important;
+    color: white !important;
+    border: 1px solid #555555;
+}
+
 .stButton button {
-    background-color: #17365d;
+    background-color: #2563eb;
     color: white;
     border-radius: 10px;
     width: 100%;
 }
+
 </style>
 """, unsafe_allow_html=True)
-
-
-
-
 # Load models and imputers
 @st.cache_resource
 def load_files():
