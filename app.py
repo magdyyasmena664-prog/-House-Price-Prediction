@@ -59,10 +59,16 @@ h1, h2, h3, p, label {
 }
 
 .stButton button {
-    background-color: #2563eb;
-    color: white;
+    background-color: #2563eb !important;
+    color: white !important;
+    border: none !important;
     border-radius: 10px;
     width: 100%;
+}
+
+.stButton button:hover {
+    background-color: #1d4ed8 !important;
+    color: white !important;
 }
 
 </style>
